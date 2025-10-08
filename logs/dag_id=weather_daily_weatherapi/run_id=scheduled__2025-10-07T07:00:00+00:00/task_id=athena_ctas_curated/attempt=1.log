@@ -1,0 +1,51 @@
+[2025-10-08T07:04:06.480+0000] {local_task_job_runner.py:120} INFO - ::group::Pre task execution logs
+[2025-10-08T07:04:06.488+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: weather_daily_weatherapi.athena_ctas_curated scheduled__2025-10-07T07:00:00+00:00 [queued]>
+[2025-10-08T07:04:06.491+0000] {taskinstance.py:2076} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: weather_daily_weatherapi.athena_ctas_curated scheduled__2025-10-07T07:00:00+00:00 [queued]>
+[2025-10-08T07:04:06.491+0000] {taskinstance.py:2306} INFO - Starting attempt 1 of 3
+[2025-10-08T07:04:06.496+0000] {taskinstance.py:2330} INFO - Executing <Task(AthenaOperator): athena_ctas_curated> on 2025-10-07 07:00:00+00:00
+[2025-10-08T07:04:06.499+0000] {standard_task_runner.py:63} INFO - Started process 5660 to run task
+[2025-10-08T07:04:06.502+0000] {standard_task_runner.py:90} INFO - Running: ['***', 'tasks', 'run', 'weather_daily_weatherapi', 'athena_ctas_curated', 'scheduled__2025-10-07T07:00:00+00:00', '--job-id', '97', '--raw', '--subdir', 'DAGS_FOLDER/weather_daily_weatherapi.py', '--cfg-path', '/tmp/tmpj0fuvp85']
+[2025-10-08T07:04:06.502+0000] {standard_task_runner.py:91} INFO - Job 97: Subtask athena_ctas_curated
+[2025-10-08T07:04:06.528+0000] {task_command.py:426} INFO - Running <TaskInstance: weather_daily_weatherapi.athena_ctas_curated scheduled__2025-10-07T07:00:00+00:00 [running]> on host 18415d0a1aee
+[2025-10-08T07:04:06.655+0000] {taskinstance.py:2648} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='weather_daily_weatherapi' AIRFLOW_CTX_TASK_ID='athena_ctas_curated' AIRFLOW_CTX_EXECUTION_DATE='2025-10-07T07:00:00+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='scheduled__2025-10-07T07:00:00+00:00'
+[2025-10-08T07:04:06.656+0000] {taskinstance.py:430} INFO - ::endgroup::
+[2025-10-08T07:04:06.660+0000] {athena.py:132} INFO - Running Query with params:
+	QueryString: 
+		-- Adjust the source table name to match your Glue crawler result.
+		-- Two-stage UNNEST to be resilient to Glue inference.
+		-- Replace bronze table name 'bronze_weatherapi_json' if your name differs.
+		CREATE TABLE IF NOT EXISTS weather_db.curated_weather
+		WITH (
+		  format = 'PARQUET',
+		  external_location = 's3://de-weather-curated-123/weather/curated/',
+		  partitioned_by = ARRAY['date']
+		) AS
+		WITH days AS (
+		  SELECT
+		    r.city,
+		    d
+		  FROM weather_db.bronze_raw r
+		  CROSS JOIN UNNEST(r.forecast.forecastday) AS t(d)
+		)
+		SELECT
+		  city                                  AS city,
+		  CAST(h.temp_c AS DOUBLE)              AS temperature_c,
+		  CAST(h.humidity AS DOUBLE)            AS humidity_pct,
+		  CAST(h.wind_kph AS DOUBLE)            AS wind_kph,
+		  CAST(h.gust_kph AS DOUBLE)            AS gust_kph,
+		  CAST(h.precip_mm AS DOUBLE)           AS precip_mm,
+		  CAST(substr(h.time, 1, 10) AS DATE)   AS date
+		FROM days
+		CROSS JOIN UNNEST(d.hour) AS th(h);
+	QueryExecutionContext: {'Database': 'weather_db', 'Catalog': 'AwsDataCatalog'}
+	ResultConfiguration: {'OutputLocation': 's3://de-weather-athena-123/results/'}
+	WorkGroup: primary
+[2025-10-08T07:04:06.665+0000] {base.py:84} INFO - Using connection ID 'aws_default' for task execution.
+[2025-10-08T07:04:06.665+0000] {connection_wrapper.py:384} INFO - AWS Connection (conn_id='aws_default', conn_type='aws') credentials retrieved from login and password.
+[2025-10-08T07:04:07.129+0000] {athena.py:135} INFO - Query execution id: 4cdaee41-3394-4fde-90b2-d60b911d7b3e
+[2025-10-08T07:04:07.239+0000] {waiter_with_logging.py:78} INFO - Query execution id: 4cdaee41-3394-4fde-90b2-d60b911d7b3e, Query is still in non-terminal state: QUEUED
+[2025-10-08T07:04:38.497+0000] {taskinstance.py:441} INFO - ::group::Post task execution logs
+[2025-10-08T07:04:38.511+0000] {taskinstance.py:1206} INFO - Marking task as SUCCESS. dag_id=weather_daily_weatherapi, task_id=athena_ctas_curated, run_id=scheduled__2025-10-07T07:00:00+00:00, execution_date=20251007T070000, start_date=20251008T070406, end_date=20251008T070438
+[2025-10-08T07:04:38.541+0000] {local_task_job_runner.py:240} INFO - Task exited with return code 0
+[2025-10-08T07:04:38.629+0000] {taskinstance.py:3503} INFO - 1 downstream tasks scheduled from follow-on schedule check
+[2025-10-08T07:04:38.630+0000] {local_task_job_runner.py:222} INFO - ::endgroup::

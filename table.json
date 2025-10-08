@@ -1,0 +1,81 @@
+{
+    "Table": {
+        "Name": "bronze_raw",
+        "DatabaseName": "weather_db",
+        "Owner": "owner",
+        "CreateTime": "2025-10-07T11:55:42-07:00",
+        "UpdateTime": "2025-10-07T11:55:42-07:00",
+        "LastAccessTime": "2025-10-07T11:55:42-07:00",
+        "Retention": 0,
+        "StorageDescriptor": {
+            "Columns": [
+                {
+                    "Name": "location",
+                    "Type": "struct<name:string,region:string,country:string,lat:double,lon:double,tz_id:string,localtime_epoch:int,localtime:string>"
+                },
+                {
+                    "Name": "forecast",
+                    "Type": "struct<forecastday:array<struct<date:string,date_epoch:int,day:struct<maxtemp_c:double,maxtemp_f:double,mintemp_c:double,mintemp_f:double,avgtemp_c:double,avgtemp_f:double,maxwind_mph:double,maxwind_kph:double,totalprecip_mm:double,totalprecip_in:double,totalsnow_cm:double,avgvis_km:double,avgvis_miles:double,avghumidity:int,daily_will_it_rain:int,daily_chance_of_rain:int,daily_will_it_snow:int,daily_chance_of_snow:int,condition:struct<text:string,icon:string,code:int>,uv:double>,astro:struct<sunrise:string,sunset:string,moonrise:string,moonset:string,moon_phase:string,moon_illumination:int>,hour:array<struct<time_epoch:int,time:string,temp_c:double,temp_f:double,is_day:int,condition:struct<text:string,icon:string,code:int>,wind_mph:double,wind_kph:double,wind_degree:int,wind_dir:string,pressure_mb:double,pressure_in:double,precip_mm:double,precip_in:double,snow_cm:double,humidity:int,cloud:int,feelslike_c:double,feelslike_f:double,windchill_c:double,windchill_f:double,heatindex_c:double,heatindex_f:double,dewpoint_c:double,dewpoint_f:double,will_it_rain:int,chance_of_rain:int,will_it_snow:int,chance_of_snow:int,vis_km:double,vis_miles:double,gust_mph:double,gust_kph:double,uv:double>>>>>"
+                }
+            ],
+            "Location": "s3://de-weather-raw-123/weather/raw/",
+            "InputFormat": "org.apache.hadoop.mapred.TextInputFormat",
+            "OutputFormat": "org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat",
+            "Compressed": false,
+            "NumberOfBuckets": -1,
+            "SerdeInfo": {
+                "SerializationLibrary": "org.openx.data.jsonserde.JsonSerDe",
+                "Parameters": {
+                    "paths": "forecast,location"
+                }
+            },
+            "BucketColumns": [],
+            "SortColumns": [],
+            "Parameters": {
+                "sizeKey": "111588",
+                "objectCount": "6",
+                "UPDATED_BY_CRAWLER": "weather-bronze-crawler",
+                "recordCount": "6",
+                "CrawlerSchemaSerializerVersion": "1.0",
+                "CRAWL_RUN_ID": "d57c3c72-7d6c-4d15-b388-09a2a074f873",
+                "averageRecordSize": "18597",
+                "partition_filtering.enabled": "true",
+                "compressionType": "none",
+                "CrawlerSchemaDeserializerVersion": "1.0",
+                "classification": "json",
+                "typeOfData": "file"
+            },
+            "StoredAsSubDirectories": false
+        },
+        "PartitionKeys": [
+            {
+                "Name": "city",
+                "Type": "string"
+            },
+            {
+                "Name": "date",
+                "Type": "string"
+            }
+        ],
+        "TableType": "EXTERNAL_TABLE",
+        "Parameters": {
+            "sizeKey": "111588",
+            "objectCount": "6",
+            "UPDATED_BY_CRAWLER": "weather-bronze-crawler",
+            "recordCount": "6",
+            "CrawlerSchemaSerializerVersion": "1.0",
+            "CRAWL_RUN_ID": "d57c3c72-7d6c-4d15-b388-09a2a074f873",
+            "averageRecordSize": "18597",
+            "partition_filtering.enabled": "true",
+            "compressionType": "none",
+            "CrawlerSchemaDeserializerVersion": "1.0",
+            "classification": "json",
+            "typeOfData": "file"
+        },
+        "CreatedBy": "arn:aws:sts::237871399966:assumed-role/AWSGlueServiceRoleWeather/AWS-Crawler",
+        "IsRegisteredWithLakeFormation": false,
+        "CatalogId": "237871399966",
+        "VersionId": "1",
+        "IsMultiDialectView": false
+    }
+}
