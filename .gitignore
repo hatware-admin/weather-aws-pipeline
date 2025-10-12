@@ -70,4 +70,11 @@ dist/
 *.sqlite3
 *.db
 
-logs
+logs/
+json/
+
+.env
+.env.*
+*.pem
+*.key
+secrets.*

@@ -25,11 +25,14 @@ services:
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
       - AIRFLOW__CORE__EXECUTOR=LocalExecutor
       - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+      - AWS_PROFILE=admin     # or your profile name
+      - AWS_SDK_LOAD_CONFIG=1
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ./include:/opt/airflow/include
       - ./plugins:/opt/airflow/plugins
+      - ~/.aws:/home/airflow/.aws:ro
     ports:
       - "8080:8080"
     command: ["bash","-lc","airflow db init && airflow users create --username admin --password admin --firstname Air --lastname Flow --role Admin --email hatware.consulting@gmail.com && airflow webserver"]
@@ -47,11 +50,14 @@ services:
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
       - AIRFLOW__CORE__EXECUTOR=LocalExecutor
       - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://airflow:airflow@postgres:5432/airflow
+      - AWS_PROFILE=admin     # or your profile name
+      - AWS_SDK_LOAD_CONFIG=1
     volumes:
       - ./dags:/opt/airflow/dags
       - ./logs:/opt/airflow/logs
       - ./include:/opt/airflow/include
       - ./plugins:/opt/airflow/plugins
+      - ~/.aws:/home/airflow/.aws:ro
     command: ["bash","-lc","airflow scheduler"]
 
 volumes:

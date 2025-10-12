@@ -107,7 +107,7 @@ def validate_today_rowcount():
     if not ATHENA_BUCKET:
         raise RuntimeError("ATHENA_BUCKET env var not set")
     ath = boto3.client("athena", region_name=AWS_REGION)
-    q = "SELECT COUNT(*) AS c FROM weather_db.curated_weather WHERE date = date(current_date)"
+    q = "SELECT COUNT(*) AS c FROM weather_db.bronze_curated WHERE cast (date AS DATE) = current_date"
     res = ath.start_query_execution(
         QueryString=q,
         QueryExecutionContext={"Database":"weather_db"},
