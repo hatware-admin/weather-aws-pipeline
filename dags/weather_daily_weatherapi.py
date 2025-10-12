@@ -134,7 +134,6 @@ default_args = {
 
 GLUE_CRAWLER_CONFIG = {
     "Name": "weather-bronze-crawler",
-    "Role": "arn:aws:iam::237871399966:role/AWSGlueServiceRoleWeather",  # ← replace with your real ARN
     "DatabaseName": "weather_db",
     "Targets": {
         "S3Targets": [
